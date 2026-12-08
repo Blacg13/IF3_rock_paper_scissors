@@ -9,6 +9,7 @@
 - The computer picks its hand at random, after a short "drum roll" animation.
 - Paper beats rock, rock beats scissors, scissors beat paper. The first to reach **3 points** wins the round.
 - The statistics count the rounds won by each side.
+- Confetti celebrate your round wins; a grey downpour falls when the computer wins (both are skipped if your system asks for reduced motion).
 - **Rejouer** starts a new round, **Effacer** also clears the statistics.
 
 The interface is in French and works on desktop and mobile.

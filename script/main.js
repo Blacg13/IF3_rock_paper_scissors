@@ -89,10 +89,12 @@ function result(humanChoice, computerChoice) {
     roundEnd.innerText = 'Vous avez gagné la manche !';
     STAT_H.innerText = ++humanStat;
     roundOver = true;
+    launchConfetti();
   } else if (ordiPoints >= POINTS_TO_WIN) {
     roundEnd.innerText = "L'ordinateur a gagné la manche !";
     STAT_O.innerText = ++ordiStat;
     roundOver = true;
+    launchRain();
   }
 }
 
@@ -127,3 +129,54 @@ document.getElementById('effacer').addEventListener('click', () => {
   resetBoard();
   refreshStat();
 });
+
+//! animations de fin de manche
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const CONFETTI_COLORS = ['#F4CFDF', '#B6D8F2', '#5784BA', '#F7F6CF', '#9AC8EB', '#F2B134'];
+const random = (min, max) => min + Math.random() * (max - min);
+
+// crée un calque plein écran, le remplit et l'enlève après `duration` ms
+function playOverlay(className, count, makePiece, duration) {
+  const overlay = document.createElement('div');
+  overlay.className = `overlay ${className}`;
+  overlay.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < count; i++) {
+    overlay.appendChild(makePiece());
+  }
+  document.body.appendChild(overlay);
+  setTimeout(() => overlay.remove(), duration);
+}
+
+// victoire de l'humain : pluie de confettis colorés
+function launchConfetti() {
+  if (reducedMotion.matches) return;
+  playOverlay('confetti', 150, () => {
+    const piece = document.createElement('span');
+    piece.style.left = `${random(0, 100)}vw`;
+    piece.style.backgroundColor = CONFETTI_COLORS[Math.floor(random(0, CONFETTI_COLORS.length))];
+    piece.style.width = `${random(6, 12)}px`;
+    piece.style.height = `${random(10, 18)}px`;
+    piece.style.setProperty('--drift', `${random(-25, 25)}vw`);
+    piece.style.setProperty('--spin', `${random(360, 1440)}deg`);
+    piece.style.animationDuration = `${random(2.2, 3.8)}s`;
+    piece.style.animationDelay = `${random(0, 0.8)}s`;
+    return piece;
+  }, 5000);
+}
+
+// victoire de l'ordinateur : averse grise, écran assombri et vos mains qui tremblent
+function launchRain() {
+  if (reducedMotion.matches) return;
+  playOverlay('rain', 90, () => {
+    const drop = document.createElement('span');
+    drop.style.left = `${random(-10, 100)}vw`;
+    drop.style.height = `${random(40, 90)}px`;
+    drop.style.animationDuration = `${random(0.5, 0.9)}s`;
+    drop.style.animationDelay = `${random(0, 2)}s`;
+    return drop;
+  }, 3500);
+  const human = document.getElementById('human');
+  human.classList.remove('shake');
+  void human.offsetWidth; // relance l'animation si elle a déjà joué
+  human.classList.add('shake');
+}
