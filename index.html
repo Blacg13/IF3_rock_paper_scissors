@@ -16,59 +16,63 @@
       <section id="mainSection">
         <div id="human" class="joueur">
           <div class="name">
-            <h6>Vous</h6>
+            <h2>Vous</h2>
           </div>
           <div class="images">
-            <img src="./img/rock.png" alt="Pierre" id="hPierre" />
-            <img src="./img/washing-hands.png" alt="Papier" id="hPapier" />
-            <img src="./img/scissors.png" alt="Ciseaux" id="hCiseaux" />
+            <button type="button" class="choice" data-choice="0">
+              <img src="./img/rock.png" alt="Pierre" />
+            </button>
+            <button type="button" class="choice" data-choice="1">
+              <img src="./img/washing-hands.png" alt="Papier" />
+            </button>
+            <button type="button" class="choice" data-choice="2">
+              <img src="./img/scissors.png" alt="Ciseaux" />
+            </button>
           </div>
-          <div class="points" id="hpoints"></div>
+          <div class="points" id="hpoints" aria-label="Vos points">0</div>
         </div>
-        <div id="nomansland">
-          <p id="result">Cliquez sur une des images à gauche pour jouer</p>
-          <p></p>
+        <div id="nomansland" aria-live="polite">
+          <p id="result">Cliquez sur une de vos images pour jouer</p>
+          <p id="roundEnd"></p>
         </div>
         <div id="computer" class="joueur">
           <div class="name">
-            <h6>Ordinateur</h6>
+            <h2>Ordinateur</h2>
           </div>
           <div class="images">
             <img
               src="./img/question-mark.png"
-              alt="réponse de l'ordinateur"
+              alt="Réponse de l'ordinateur : pas encore jouée"
               id="oHand"
             />
-            <!-- <img src="./img/rock.png" alt="Pierre" id="oPierre">
-                    <img src="./img/washing-hands.png" alt="Papier" id="oPapier">
-                    <img src="./img/scissors.png" alt="Ciseaux" id="oCiseaux"> -->
           </div>
-          <div class="points" id="opoints"></div>
+          <div class="points" id="opoints" aria-label="Points de l'ordinateur">0</div>
         </div>
       </section>
       <section id="footSection">
         <div id="statistiques">
-          <h6>Statistiques :</h6>
-          <p>Vous : <i id="statH"></i> </p>
-          <p>Ordinateur : <i id="statO"></i></p>
+          <h2>Statistiques&nbsp;:</h2>
+          <p>Vous : <i id="statH">0</i></p>
+          <p>Ordinateur : <i id="statO">0</i></p>
         </div>
-        <div id="rejouer">
-          <h6>rejouer</h6>
-          <picture>
-            <img src="./img/refresh.png" alt="rejouer" id="refresh" />
-          </picture>
-        </div>
-        <div id="effacer">
-          <h6>effacer</h6>
-          <picture>
-            <img src="./img/eraser.png" alt="effacer" id="erase" />
-          </picture>
-        </div>
+        <button type="button" id="rejouer" class="action">
+          <span>Rejouer</span>
+          <img src="./img/refresh.png" alt="" />
+        </button>
+        <button type="button" id="effacer" class="action">
+          <span>Effacer</span>
+          <img src="./img/eraser.png" alt="" />
+        </button>
       </section>
     </main>
     <footer>
       <p>© blagasse — 6-7 mai 2024</p>
-      <!-- images by Freepik (flaticon.com) -->
+      <p>
+        Icônes&nbsp;:
+        <a href="https://www.flaticon.com/authors/freepik" target="_blank" rel="noopener">Freepik</a>
+        sur
+        <a href="https://www.flaticon.com" target="_blank" rel="noopener">Flaticon</a>
+      </p>
     </footer>
   </body>
 </html>

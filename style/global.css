@@ -1,21 +1,5 @@
-* {
-    padding: 0;
-    margin: 0;
-}
-header {
-    background-color: #FFFFFD;
-    width: 100vw;
-    height: 10vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    h1 {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    }
-}
-/*! palette : 
-! jaune clair : #F7F6CF 
+/*! palette :
+! jaune clair : #F7F6CF
 ! bleu pastel clair : #B6D8F2
 ! bleu foncé texte : #18273A
 
@@ -23,101 +7,187 @@ bleu pastel foncé : #9AC8EB
 bleu foncé : #5784BA
 rose pastel : #F4CFDF
 */
-main {
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: #FFFFFD;
-    width: 100vw;
-    height: 80vh;
+    color: #18273A;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+header {
+    padding: 1.5rem 1rem;
+    text-align: center;
+
+    h1 {
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+    }
+}
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 3px solid #5784BA;
+        outline-offset: 3px;
+    }
+    &:disabled {
+        cursor: wait;
+    }
+}
+main {
+    flex: 1;
     display: flex;
     flex-flow: column nowrap;
     justify-content: center;
     align-items: center;
     gap: 1rem;
+    padding: 0 1rem 1rem;
 
     section {
-        width: 85%;
+        width: min(100%, 1100px);
         display: flex;
-        flex-flow: row nowrap;
+        flex-flow: row wrap;
         align-items: center;
-        align-content: space-evenly;
         border-radius: 1rem;
-        gap: 5rem;
+        padding: 1.5rem;
 
         &#mainSection {
             background-color: #F7F6CF;
-            height: 80%;
             justify-content: space-around;
-            div {
-                gap: 2rem;
-            }
+            gap: 2rem;
+            min-height: 50vh;
         }
         &#footSection {
             background-color: #B6D8F2;
-            height: 15%;
             justify-content: space-evenly;
-            align-items: center;
-            div {
-                height: 70%;
-                justify-content: space-between;
-            }
-            h6 {
-
-                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-                text-transform: uppercase;
-            }
-            #statistiques {
-                gap: 0.5rem;
-            }
-            img {
-                height: 2.5rem;
-                width: 100%;              
-
-                &:hover {
-                    height: 3rem;
-                    width: auto;
-                }
-                &:active {
-                    height: 3rem;
-                    width: auto;
-                    filter: drop-shadow(1px 1px 15px  #18273A)
-                }
-            }
+            gap: 1.5rem;
         }
-
-        div {
-        display: flex;
-        flex-flow: column nowrap;
-        justify-content: space-evenly;
-        align-items: center;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-
-            &.images img {
-            height: 6rem;
-            width : auto;
-            }
-            &.name {
-                text-transform: uppercase;
-                font-size: 35px;
-            }
-            &.points {
-                text-transform: uppercase;
-                font-size: 20px;
-            }
-        }
-        
     }
 }
-#human img {
-    &:hover {
+.joueur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    .name h2 {
+        text-transform: uppercase;
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+    }
+    .images {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    .images img {
+        display: block;
+        height: 6rem;
+        width: auto;
+    }
+    .points {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+}
+#nomansland {
+    flex: 1 1 12rem;
+    max-width: 20rem;
+    text-align: center;
+    font-size: 1.15rem;
+
+    #roundEnd {
+        margin-top: 1rem;
+        font-weight: bold;
+        color: #5784BA;
+    }
+}
+.choice {
+    padding: 0.25rem;
+    transition: filter 0.15s;
+
+    &:hover:not(:disabled) {
         filter: brightness(120%);
     }
-    &:active {
+    &:active:not(:disabled) {
         filter: brightness(75%);
+    }
+    &:disabled {
+        opacity: 0.6;
+    }
+}
+#statistiques {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+#footSection h2,
+.action span {
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+.action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+
+    img {
+        height: 2.5rem;
+        width: auto;
+        transition: transform 0.15s;
+    }
+    &:hover:not(:disabled) img {
+        transform: scale(1.2);
+    }
+    &:active:not(:disabled) img {
+        filter: drop-shadow(1px 1px 15px #18273A);
+    }
+    &:disabled {
+        opacity: 0.6;
     }
 }
 footer {
-    background-color: #FFFFFD;
-    width: 100vw;
-    height: 10vh;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-evenly;
+    gap: 0.5rem;
+    padding: 1rem;
+    font-size: 0.9rem;
+
+    a {
+        color: #5784BA;
+    }
+}
+
+/* mobile : les trois choix passent en ligne pour gagner de la hauteur */
+@media (max-width: 700px) {
+    main section#mainSection {
+        flex-direction: column;
+    }
+    .joueur .images {
+        flex-direction: row;
+    }
+    .joueur .images img {
+        height: 4.5rem;
+    }
+    #nomansland {
+        flex: none;
+    }
+    main section#footSection {
+        flex-wrap: nowrap;
+        gap: 1rem;
+        padding: 1rem;
+    }
 }
