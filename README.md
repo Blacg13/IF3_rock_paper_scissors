@@ -40,6 +40,5 @@ Icons by [Freepik](https://www.flaticon.com/authors/freepik) on [Flaticon](https
 
 ## Visuals
 
-<img width="390" height="844" alt="apercu-mobile" src="https://github.com/user-attachments/assets/e7737f96-1dfb-48cb-8a0b-7d4fe0dcdfd7" />
-<img width="1280" height="800" alt="apercu-ordinateur" src="https://github.com/user-attachments/assets/79c8d74b-8230-473e-987f-e0d66c01c334" />
+<img width="390" height="844" alt="apercu-mobile" src="https://github.com/user-attachments/assets/e7737f96-1dfb-48cb-8a0b-7d4fe0dcdfd7" /> <img width="1280" height="800" alt="apercu-ordinateur" src="https://github.com/user-attachments/assets/79c8d74b-8230-473e-987f-e0d66c01c334" />
 
